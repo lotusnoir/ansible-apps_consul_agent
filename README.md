@@ -89,6 +89,8 @@ Internal variable (`vars/main.yml`): `_consul_agent_release_api_url`, the GitHub
 
 ### Notes
 
+> The configuration is checked with `consul validate` before the service is restarted: if it is invalid, the previous files are restored and the role fails. Not done when `consul_agent_systemd_args` is set: `consul validate` does not know these arguments.
+>
 > With the default `consul_agent_version: latest`, every run upgrades (and restarts) consul as soon as a new release is published, major versions included. Pin a version to control upgrades.
 >
 > `latest` is resolved by the GitHub API without authentication (60 requests per hour and per IP address): the role fails if it does not answer after 3 tries. Pin a version for large inventories.
